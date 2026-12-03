@@ -2,10 +2,15 @@
 const jwt = require('jsonwebtoken')
 
 // Middleware de autenticación.
-// Se ejecuta ANTES del controlador en rutas protegidas.
-// Si el token es válido, deja pasar; si no, responde con 401.
+// Un middleware es una función que se ejecuta entre la petición y el controlador final.
+// Recibe (req, res, next):
+// - req: datos de la petición del cliente.
+// - res: objeto para enviar la respuesta.
+// - next(): permite continuar al siguiente middleware/controlador si todo está bien.
+// Este middleware protege rutas verificando que el cliente envíe un JWT válido.
 const auth = (req, res, next) => {
-    // Leemos el encabezado Authorization. Ejemplo esperado: "Bearer <token>"
+    // Obtenemos el encabezado Authorization de la petición.
+    // El cliente debe enviarlo con el formato: "Bearer <token>"
     const authHeader = req.headers.authorization
 
     // Si no se envió el encabezado, el cliente no está autenticado.

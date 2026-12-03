@@ -2,7 +2,8 @@
 const Usuario = require('../models/Usuario')
 // bcryptjs para hashear contraseñas y compararlas en login.
 const bcrypt = require('bcryptjs')
-// jsonwebtoken para generar tokens JWT en login.
+// jsonwebtoken: librería para crear y firmar tokens JWT.
+// Se usa en el login para generar el token que el cliente enviará en rutas protegidas.
 const jwt = require('jsonwebtoken')
 
 // Sanitiza cualquier texto antes de imprimirlo en logs.
